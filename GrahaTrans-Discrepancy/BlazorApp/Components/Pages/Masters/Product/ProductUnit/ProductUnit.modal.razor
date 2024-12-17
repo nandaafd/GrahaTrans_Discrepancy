@@ -1,31 +1,42 @@
-﻿<MudDialog Style="width:90%;">
+﻿@inherits ProductUnitBase
+<MudDialog Style="width:90%;">
     <TitleContent>
-        <MudText Class="h2">Add Product Unit Type</MudText>
+        <MudText Class="h2">@((IsEditMode ? "Edit" : "Add")) Product Unit</MudText>
         
     </TitleContent>
     <DialogContent>
-        <form action="/" method="post">
+        <MudForm @ref="form" Validated="HandleValidSubmit">
             <div class="mb-3">
                 <label for="CategoryName" class="form-label">Unit Name</label>
-                <input type="text" class="form-control" name="CategoryName" placeholder="product name ..">
+                <MudTextField @bind-Value="_UnitName" Variant="Variant.Outlined" Placeholder="unit name.." Required RequiredError="Unit Name must be fill"/>
             </div>
             <div class="mb-3">
                 <label for="Description" class="form-label">Description</label>
-                <textarea name="Description" class="form-control" placeholder="write description .."></textarea>
+                <MudTextField @bind-Value="_Description" Variant="Variant.Outlined" Lines="3" Placeholder="write description here.."/>
             </div>
-        </form>
+            @if(IsEditMode && (!string.IsNullOrEmpty(_ApproveBy) && _StatusGet == (byte)11)){
+                <div class="mb-3">
+                    <label for="CategoryName" class="form-label">Status</label>
+                    <MudSelect @bind-Value="_Status" T="byte" Variant="Variant.Outlined"> 
+                        <MudSelectItem Value="@((byte)10)">Active</MudSelectItem>
+                        <MudSelectItem Value="@((byte)11)">NonActive</MudSelectItem>
+                    </MudSelect>
+                </div>
+            }
+            <MudTextField @bind-Value="_UnitID" hidden/>
+            <MudTextField @bind-Value="_ApproveBy" hidden/>
+            <MudTextField @bind-Value="_ApproveDt" hidden/>
+            @if(IsEditMode && string.IsNullOrEmpty(_ApproveBy) && _Status != 11)
+            {
+                <MudButton Class="mt-4" Variant="Variant.Filled" Color="Color.Success" @onclick="() => Submit(true)">
+                    <MudIcon Icon="@Icons.Material.Outlined.ThumbUp"/> Approve
+                </MudButton>
+            }
+        </MudForm>
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" OnClick="Submit">Save</MudButton>
+        <MudButton Color="Color.Primary" onclick="() => Submit(false)">Save</MudButton>
     </DialogActions>
 </MudDialog>
-
-@code {
-    [CascadingParameter]
-    private MudDialogInstance MudDialog { get; set; }
-
-    private void Submit() => MudDialog.Close(DialogResult.Ok(true));
-
-    private void Cancel() => MudDialog.Cancel();
-}
+@code{}

@@ -9,13 +9,14 @@ using Microsoft.EntityFrameworkCore;
 namespace Entities.Domain;
 
 [Table("trUnitType")]
+[Index("UnitName", "Status", Name = "NonClusteredIndex-20241216-134037")]
+[Index("UnitName", Name = "UQ_trUnitType_UnitName", IsUnique = true)]
 public partial class UnitType
 {
     [Key]
     [Column("UnitID")]
     public long UnitId { get; set; }
 
-    [Required]
     [StringLength(25)]
     [Unicode(false)]
     public string UnitName { get; set; }
@@ -31,7 +32,7 @@ public partial class UnitType
     [Column("ApproveDT", TypeName = "datetime")]
     public DateTime? ApproveDt { get; set; }
 
-    [Required]
+
     [StringLength(50)]
     [Unicode(false)]
     public string CreateBy { get; set; }
@@ -46,5 +47,5 @@ public partial class UnitType
     [Column("UpdateDT", TypeName = "datetime")]
     public DateTime? UpdateDt { get; set; }
 
-    public bool IsDeleted { get; set; }
+    public byte Status { get; set; }
 }

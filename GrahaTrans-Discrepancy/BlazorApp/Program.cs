@@ -1,4 +1,5 @@
 using BlazorApp.Components;
+using BlazorApp.Services;
 using Blazored.Modal;
 using MudBlazor.Services;
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add MudBlazor services
 builder.Services.AddMudServices();
 builder.Services.AddBlazoredModal();
+
+builder.Services.InjectService();
 
 builder.Services.AddHttpClient();
 

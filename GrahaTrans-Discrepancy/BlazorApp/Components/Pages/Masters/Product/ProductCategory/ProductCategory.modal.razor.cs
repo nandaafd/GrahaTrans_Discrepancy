@@ -6,10 +6,9 @@ using System.Net;
 
 public partial class ProductCategoryBase
 {
-    [Inject]
-    protected IDialogService DialogService { get; set; }
-    [CascadingParameter]
-    protected MudDialogInstance MudDialog { get; set; }
+    
+    [Inject] protected IDialogService DialogService { get; set; }
+    [CascadingParameter] protected MudDialogInstance MudDialog { get; set; }
     protected MudForm form;
     protected bool formInvalid = true;
     protected long _ProductCategoryID;
@@ -24,6 +23,7 @@ public partial class ProductCategoryBase
 
     [Parameter] public long Id { get; set; }
 
+    
     protected async Task OpenDialog()
     {
         var options = new DialogOptions { CloseOnEscapeKey = true };
@@ -38,9 +38,8 @@ public partial class ProductCategoryBase
     {
         if (IsEditMode && Id > 0)
         {
-            var a = _ApproveBy;
             // Load the existing category details
-            var category = await GetIdAsync(Id);
+            var category = await _productCategoryService.GetIdAsync(Id);
             if (category != null)
             {
                 _ProductCategoryID = category.ProductCategoryId;
@@ -50,7 +49,11 @@ public partial class ProductCategoryBase
                 _ApproveBy = string.IsNullOrWhiteSpace(category.ApproveBy) ? "" : category.ApproveBy;
                 _StatusGet = category.Status;
                 //_ApproveDt = category.ApproveDt ?? DateTime.Today;
-
+            }
+            else
+            {
+                Snackbar.Add("Error! Failed to get data..", Severity.Error);
+                Cancel();
             }
         }
     }
@@ -94,7 +97,7 @@ public partial class ProductCategoryBase
     }
     protected async Task LoadCategoryDetail(long id)
     {
-        var category = await GetIdAsync(id);
+        var category = await _productCategoryService.GetIdAsync(id);
         if (category != null)
         {
             IsEditMode = true;
@@ -133,7 +136,7 @@ public partial class ProductCategoryBase
                     data.Status = _Status;
                 }
 
-                result = await UpdateAsync(data);
+                result = await _productCategoryService.UpdateAsync(data);
             }
             else
             {
@@ -143,7 +146,7 @@ public partial class ProductCategoryBase
                     Description = _Description,
                     CreateBy = "name"
                 };
-                result = await StoreAsync(newCategory);
+                result = await _productCategoryService.StoreAsync(newCategory);
             }
             if (result.statusCode == System.Net.HttpStatusCode.OK || result.statusCode == HttpStatusCode.Created)
             {

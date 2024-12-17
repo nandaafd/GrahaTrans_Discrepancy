@@ -5,7 +5,8 @@ namespace App.Api.Services
     {
         public static IServiceCollection InjectServices(this IServiceCollection services)
         {
-            services.AddTransient<ProductCategory.ImsProductCategoryService, ProductCategory.msProductCategoryService>();
+            services.AddTransient<Masters.ImsProductCategoryService, Masters.msProductCategoryService>();
+            services.AddTransient<Masters.ImsUnitTypeService, Masters.msUnitTypeService>();
             return services;
         }
     }

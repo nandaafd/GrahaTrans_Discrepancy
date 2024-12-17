@@ -8,7 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Data;
 using Microsoft.Data.SqlClient;
 
-namespace App.Api.Services.ProductCategory
+namespace App.Api.Services.Masters
 {
     public interface ImsProductCategoryService
     {

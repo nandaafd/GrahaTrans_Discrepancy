@@ -1,4 +1,4 @@
-﻿using App.Api.Services.ProductCategory;
+﻿using App.Api.Services.Masters;
 using Entities.Domain;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
