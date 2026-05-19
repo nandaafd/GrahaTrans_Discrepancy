@@ -1,1 +1,9 @@
-﻿
+﻿/* Perhatikan titik sebelum class name */
+.active-nav-link {
+    color: #ff4081 !important;
+    font-weight: bold;
+}
+
+    .active-nav-link .mud-icon-root {
+        color: #ff4081 !important;
+    }

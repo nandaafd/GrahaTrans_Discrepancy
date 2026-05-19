@@ -5,7 +5,7 @@
         
     </TitleContent>
     <DialogContent>
-        <MudForm @ref="form" Validated="HandleValidSubmit">
+        <MudForm @ref="form" Validated="HandleValidSubmit" @onsubmit="()=> Submit(false)">
             <div class="mb-3">
                 <label for="CategoryName" class="form-label">Category Name</label>
                 <MudTextField @bind-Value="_CategoryName" Variant="Variant.Outlined" Placeholder="category name.." Required RequiredError="Product Category Name must be fill"/>
@@ -36,7 +36,7 @@
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" onclick="() => Submit(false)">Save</MudButton>
+        <MudButton Color="Color.Primary">Save</MudButton>
     </DialogActions>
 </MudDialog>
 @code{}

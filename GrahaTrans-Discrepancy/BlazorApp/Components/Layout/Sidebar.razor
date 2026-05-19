@@ -1,5 +1,5 @@
 ﻿<MudNavMenu Class="mud-width-full pt-5">
-        <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Dashboard">Dashboard</MudNavLink>
+    <MudNavLink Href="/" ActiveClass="active-nav-link" Class="test" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Dashboard">Dashboard</MudNavLink>
         <MudNavGroup Title="Sales Order" Icon="@Icons.Material.Outlined.LocalMall" Expanded="false">
             <MudNavLink Href="/delete" Icon="@Icons.Material.Outlined.ChevronRight">New Sales Order</MudNavLink>
             <MudNavLink Href="/delete" Icon="@Icons.Material.Outlined.ChevronRight">Sales On Process</MudNavLink>
@@ -71,6 +71,9 @@
             <MudNavLink Href="/delete" Icon="@Icons.Material.Outlined.ChevronRight">Error Logs</MudNavLink>
         </MudNavGroup>
     </MudNavMenu>
+<style>
+ 
+</style>
 @code {
     private bool isCollapsed = false;
     private string SidebarClass => isCollapsed ? "sidebar collapsed" : "sidebar";

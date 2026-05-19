@@ -113,7 +113,7 @@ public class ProductCategoryService
         var data = new Entities.Domain.ProductCategory();
         try
         {
-            _apiResponse = JsonConvert.DeserializeObject<VMResponse>(_httpClient.GetStringAsync(_apiUrl + "ProductCategory/GetIbD/" + id).Result);
+            _apiResponse = JsonConvert.DeserializeObject<VMResponse>(_httpClient.GetStringAsync(_apiUrl + "ProductCategory/GetID/" + id).Result);
             if (_apiResponse != null)
             {
                 if (_apiResponse.statusCode == System.Net.HttpStatusCode.OK)
